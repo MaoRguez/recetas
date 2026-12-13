@@ -1,5 +1,7 @@
 # Recipe Book 🍝
 
+[![CI](https://github.com/MaoRguez/recetas/actions/workflows/ci.yml/badge.svg)](https://github.com/MaoRguez/recetas/actions/workflows/ci.yml)
+
 Aplicación Flutter de libro de recetas. Muestra un listado de recetas obtenido de una API REST (simulada con [Mockoon](https://mockoon.com/)), permite ver el detalle de cada receta y añadir nuevas mediante un formulario.
 
 ## Funcionalidades
@@ -21,6 +23,8 @@ lib/
     └── recipe_form.dart       # Formulario de nueva receta
 mock/
 └── recipes_mockoon.json       # Entorno de Mockoon con la API simulada
+.github/workflows/
+└── ci.yml                     # Integración continua (GitHub Actions)
 test/                          # Tests de widgets
 ```
 
@@ -63,3 +67,25 @@ flutter test
 ```
 
 Los tests no necesitan Mockoon: `HomeScreen` acepta un `http.Client` opcional y los tests le inyectan un `MockClient` con respuestas simuladas.
+
+## Integración continua (CI)
+
+Cada `push` y cada pull request hacia `main` lanza el workflow [`.github/workflows/ci.yml`](.github/workflows/ci.yml) en GitHub Actions, que:
+
+1. Instala Flutter 3.50.2 (canal stable).
+2. Ejecuta `flutter pub get`.
+3. Comprueba el formato del código con `dart format`.
+4. Analiza el código con `flutter analyze`.
+5. Ejecuta los tests con `flutter test`.
+
+Si algún paso falla, la ejecución se marca en rojo. Puedes ver el historial en la pestaña [Actions](https://github.com/MaoRguez/recetas/actions).
+
+Para comprobar en local lo mismo que la CI antes de hacer `push`:
+
+```bash
+dart format lib test
+flutter analyze
+flutter test
+```
+
+> Si cambias de versión de Flutter, actualiza también `flutter-version` en `ci.yml`.
