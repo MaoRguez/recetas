@@ -29,7 +29,9 @@ class _HomeScreenState extends State<HomeScreen> {
   Future<List<dynamic>> fetchRecipes() async {
     final url = Uri.parse('http://localhost:3001/recipes');
     final client = widget.client;
-    final response = client != null ? await client.get(url) : await http.get(url);
+    final response = client != null
+        ? await client.get(url)
+        : await http.get(url);
     if (response.statusCode != 200) {
       throw Exception('Error al cargar recetas: ${response.statusCode}');
     }
@@ -57,7 +59,8 @@ class _HomeScreenState extends State<HomeScreen> {
             padding: const EdgeInsets.all(16),
             itemCount: recipes.length,
             separatorBuilder: (context, index) => const SizedBox(height: 10),
-            itemBuilder: (context, index) => _RecipeCard(recipe: recipes[index]),
+            itemBuilder: (context, index) =>
+                _RecipeCard(recipe: recipes[index]),
           );
         },
       ),
@@ -97,7 +100,9 @@ class _RecipeCard extends StatelessWidget {
       onTap: () {
         Navigator.push(
           context,
-          MaterialPageRoute(builder: (context) => RecipeDetail(recipeName: recipe['name'])),
+          MaterialPageRoute(
+            builder: (context) => RecipeDetail(recipeName: recipe['name']),
+          ),
         );
       },
       child: Card(
@@ -125,13 +130,13 @@ class _RecipeCard extends StatelessWidget {
                 children: <Widget>[
                   Text(
                     recipe['name'],
-                    style: const TextStyle(fontSize: 18, fontWeight: FontWeight.bold),
+                    style: const TextStyle(
+                      fontSize: 18,
+                      fontWeight: FontWeight.bold,
+                    ),
                   ),
                   const SizedBox(height: 8),
-                  Text(
-                    recipe['author'],
-                    style: const TextStyle(fontSize: 14),
-                  ),
+                  Text(recipe['author'], style: const TextStyle(fontSize: 14)),
                 ],
               ),
             ),

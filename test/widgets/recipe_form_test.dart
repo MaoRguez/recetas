@@ -13,8 +13,7 @@ Future<void> _openForm(WidgetTester tester) async {
             onPressed: () => showModalBottomSheet<void>(
               context: context,
               isScrollControlled: true,
-              builder: (_) =>
-                  const SingleChildScrollView(child: RecipeForm()),
+              builder: (_) => const SingleChildScrollView(child: RecipeForm()),
             ),
             child: const Text('abrir'),
           ),
@@ -26,8 +25,7 @@ Future<void> _openForm(WidgetTester tester) async {
   await tester.pumpAndSettle();
 }
 
-Finder _field(String label) =>
-    find.widgetWithText(TextFormField, label);
+Finder _field(String label) => find.widgetWithText(TextFormField, label);
 
 void main() {
   testWidgets('muestra los cuatro campos y el botón Submit', (tester) async {
@@ -41,8 +39,9 @@ void main() {
     expect(find.text('Submit'), findsOneWidget);
   });
 
-  testWidgets('al enviar vacío muestra todos los errores de validación',
-      (tester) async {
+  testWidgets('al enviar vacío muestra todos los errores de validación', (
+    tester,
+  ) async {
     await _openForm(tester);
 
     await tester.tap(find.text('Submit'));
@@ -55,8 +54,9 @@ void main() {
     expect(find.byType(RecipeForm), findsOneWidget);
   });
 
-  testWidgets('los campos con solo espacios se consideran vacíos',
-      (tester) async {
+  testWidgets('los campos con solo espacios se consideran vacíos', (
+    tester,
+  ) async {
     await _openForm(tester);
 
     await tester.enterText(_field('Recipe Name'), '   ');
@@ -66,14 +66,17 @@ void main() {
     expect(find.text('Please enter a recipe name'), findsOneWidget);
   });
 
-  testWidgets('con todos los campos válidos cierra el formulario',
-      (tester) async {
+  testWidgets('con todos los campos válidos cierra el formulario', (
+    tester,
+  ) async {
     await _openForm(tester);
 
     await tester.enterText(_field('Recipe Name'), 'Paella');
     await tester.enterText(_field('Author'), 'Chef Ana');
     await tester.enterText(
-        _field('Image URL'), 'https://example.com/paella.jpg');
+      _field('Image URL'),
+      'https://example.com/paella.jpg',
+    );
     await tester.enterText(_field('Recipe Description'), 'Arroz con marisco');
     await tester.tap(find.text('Submit'));
     await tester.pumpAndSettle();

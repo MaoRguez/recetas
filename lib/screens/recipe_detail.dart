@@ -11,7 +11,8 @@ class RecipeDetail extends StatelessWidget {
         title: Text(recipeName),
         backgroundColor: Colors.deepPurple,
         leading: IconButton(
-          icon: const Icon(Icons.arrow_back), color: Colors.white,
+          icon: const Icon(Icons.arrow_back),
+          color: Colors.white,
           onPressed: () {
             Navigator.pop(context);
           },

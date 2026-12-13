@@ -25,8 +25,11 @@ const _recipes = [
 MockClient _clientReturning(int status, Object body) {
   return MockClient((request) async {
     expect(request.url.path, '/recipes');
-    return http.Response(jsonEncode(body), status,
-        headers: {'content-type': 'application/json; charset=utf-8'});
+    return http.Response(
+      jsonEncode(body),
+      status,
+      headers: {'content-type': 'application/json; charset=utf-8'},
+    );
   });
 }
 
@@ -35,13 +38,19 @@ Widget _wrap(http.Client client) =>
 
 void main() {
   testWidgets('muestra un indicador de carga mientras espera', (tester) async {
-    await tester.pumpWidget(_wrap(_clientReturning(200, {'recipes': _recipes})));
+    await tester.pumpWidget(
+      _wrap(_clientReturning(200, {'recipes': _recipes})),
+    );
 
     expect(find.byType(CircularProgressIndicator), findsOneWidget);
   });
 
-  testWidgets('muestra la lista de recetas devuelta por la API', (tester) async {
-    await tester.pumpWidget(_wrap(_clientReturning(200, {'recipes': _recipes})));
+  testWidgets('muestra la lista de recetas devuelta por la API', (
+    tester,
+  ) async {
+    await tester.pumpWidget(
+      _wrap(_clientReturning(200, {'recipes': _recipes})),
+    );
     await tester.pumpAndSettle();
 
     expect(find.text('Espaguetis a la Carbonara'), findsOneWidget);
@@ -55,8 +64,11 @@ void main() {
     var calls = 0;
     final client = MockClient((request) async {
       calls++;
-      return http.Response(jsonEncode({'recipes': _recipes}), 200,
-          headers: {'content-type': 'application/json; charset=utf-8'});
+      return http.Response(
+        jsonEncode({'recipes': _recipes}),
+        200,
+        headers: {'content-type': 'application/json; charset=utf-8'},
+      );
     });
 
     await tester.pumpWidget(_wrap(client));
@@ -69,7 +81,9 @@ void main() {
     expect(find.text('Espaguetis a la Carbonara'), findsOneWidget);
   });
 
-  testWidgets('muestra "No hay recetas" si la lista está vacía', (tester) async {
+  testWidgets('muestra "No hay recetas" si la lista está vacía', (
+    tester,
+  ) async {
     await tester.pumpWidget(_wrap(_clientReturning(200, {'recipes': []})));
     await tester.pumpAndSettle();
 
@@ -84,7 +98,9 @@ void main() {
   });
 
   testWidgets('al tocar una receta navega a su detalle', (tester) async {
-    await tester.pumpWidget(_wrap(_clientReturning(200, {'recipes': _recipes})));
+    await tester.pumpWidget(
+      _wrap(_clientReturning(200, {'recipes': _recipes})),
+    );
     await tester.pumpAndSettle();
 
     await tester.tap(find.text('Tortilla de patatas'));
@@ -101,7 +117,9 @@ void main() {
   });
 
   testWidgets('el botón + abre el formulario de nueva receta', (tester) async {
-    await tester.pumpWidget(_wrap(_clientReturning(200, {'recipes': _recipes})));
+    await tester.pumpWidget(
+      _wrap(_clientReturning(200, {'recipes': _recipes})),
+    );
     await tester.pumpAndSettle();
 
     await tester.tap(find.byType(FloatingActionButton));
